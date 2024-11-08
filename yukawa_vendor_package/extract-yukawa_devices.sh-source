@@ -1,0 +1,23 @@
+#!/bin/bash
+#
+# (C) Linaro Ltd.
+
+more << __EOF__
+
+***** Extracting Firmware Binaries *****
+
+__EOF__
+
+tail -n +24 $0 | tar zxv
+
+if test $? != 0
+then
+  echo
+  echo ERROR: Couldn\'t extract files. 1>&2
+  exit 3
+else
+  echo
+  echo Files extracted successfully.
+fi
+exit 0
+
