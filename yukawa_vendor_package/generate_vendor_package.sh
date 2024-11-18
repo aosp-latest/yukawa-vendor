@@ -24,9 +24,6 @@ for DEV in $DEV_TARGETS; do
   echo "TARGET_YUKAWA_VENDOR_VERSION := $VER" > $DEV_TARGET_DIR/version.mk
 done
 
-# Copy the toplevel items
-cp $SRC_DIR/README		$TARGET_DIR/
-
 #tar it up
 tar -C out -czf out/vendor.tgz vendor/
 
