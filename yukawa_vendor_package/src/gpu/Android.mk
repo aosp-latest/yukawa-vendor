@@ -1,3 +1,7 @@
+# Safeguard from inclusion by other target products
+# This module is specific to the yukawa target
+ifeq ($(TARGET_PRODUCT),yukawa)
+
 LOCAL_PATH:= $(call my-dir)
 include $(CLEAR_VARS)
 
@@ -49,3 +53,5 @@ LOCAL_REQUIRED_MODULES += \
 endif
 
 include $(BUILD_PREBUILT)
+
+endif
