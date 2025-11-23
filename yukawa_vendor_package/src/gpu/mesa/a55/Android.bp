@@ -2,7 +2,8 @@
 // subdirs= and optional_subdirs= are obsolete and this file no longer
 // needs a list of the top level directories that may contain Android.bp
 // files.
-// Note: soong_namespace removed to allow external/minigbm to depend on libgbm_mesa
+
+soong_namespace {}
 
 cc_prebuilt_library_shared {
     name: "libGLES_mesa",
@@ -33,7 +34,8 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "libGLESv1_CM",
+    name: "libGLESv1_CM_mesa",
+    stem: "libGLESv1_CM",
     proprietary: true,
     compile_multilib: "64",
     srcs: ["lib64/egl/libGLESv1_CM.so"],
@@ -48,7 +50,8 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "libGLESv2",
+    name: "libGLESv2_mesa",
+    stem: "libGLESv2",
     proprietary: true,
     compile_multilib: "64",
     srcs: ["lib64/egl/libGLESv2.so"],
@@ -129,10 +132,6 @@ cc_prebuilt_library_shared {
     strip: {
         none: true,
     },
-    visibility: [
-        "//external/minigbm:__subpackages__",
-        "//vendor/amlogic/yukawa:__subpackages__",
-    ],
 }
 
 cc_prebuilt_library_shared {
@@ -151,10 +150,6 @@ cc_prebuilt_library_shared {
     strip: {
         none: true,
     },
-    visibility: [
-        "//external/minigbm:__subpackages__",
-        "//vendor/amlogic/yukawa:__subpackages__",
-    ],
 }
 
 prebuilt_etc {
